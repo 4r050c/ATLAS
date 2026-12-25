@@ -763,6 +763,54 @@
         .hop-time { font-size: 0.68rem; flex-shrink: 0; color: var(--text-muted); }
         .section-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
     </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="ui-layer">
+:root{color-scheme:dark;--bg-primary:#0b1220;--bg-secondary:#0f1829;--bg-card:#121d31;--bg-card-hover:#17243c;--bg-input:#0c1526;--bg-sidebar:#0d1627;--border-subtle:#22314d;--border-hover:#3b5380;--text-primary:#eaf0fa;--text-secondary:#aab8d0;--text-muted:#8091ad;--accent-blue:#4c8dff;--radius:16px;--radius-sm:10px;--font:'IBM Plex Sans',system-ui,sans-serif;--ring:0 0 0 3px rgba(76,141,255,.4);--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light;--bg-primary:#eef2f8;--bg-secondary:#f7f9fc;--bg-card:#fff;--bg-card-hover:#f3f6fc;--bg-input:#f6f8fc;--bg-sidebar:#fff;--border-subtle:#d8e0ee;--border-hover:#9db2d8;--text-primary:#111c30;--text-secondary:#40506d;--text-muted:#5d6c87;--accent-blue:#1f62d6;--accent-cyan:#08758c;--accent-teal:#0b7a6d;--red-bad:#c62b36;--green-safe:#137a43;--yellow-warn:#8f5c00}
+body{background:var(--bg-primary);font-family:var(--font)}
+button,input,textarea,select{font-family:inherit}
+textarea,#proxyBase,.ip-addr,.hash-cell,.inline-code{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.sidebar,.main-header{background:var(--bg-sidebar)}
+.sidebar nav a{position:relative;overflow:hidden;border-radius:var(--radius-sm);min-height:42px;cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease)}
+.sidebar nav a:hover{transform:translateX(4px);background:var(--bg-card-hover)}
+.sidebar nav a .icon{transition:transform .25s var(--ease)}
+.sidebar nav a:hover .icon{transform:scale(1.25) rotate(-8deg)}
+.sidebar nav a.active{box-shadow:inset 3px 0 0 var(--accent-blue);background:rgba(76,141,255,.14)}
+.card,.summary-card{position:relative;border-radius:var(--radius);box-shadow:0 8px 24px -18px #000a;transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
+.card::before,.summary-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(76,141,255,.13),transparent 65%)}
+.card:hover::before,.summary-card:hover::before{opacity:1}
+.card:hover{border-color:var(--border-hover)}
+.summary-card{cursor:pointer}
+.summary-card:hover{transform:translateY(-5px);border-color:var(--accent-blue);box-shadow:0 18px 32px -18px #000b}
+.summary-card:active{transform:scale(.97)}
+.summary-card .value{font-variant-numeric:tabular-nums;display:inline-block}
+.bump{animation:bump .45s var(--ease)}@keyframes bump{40%{transform:scale(1.25)}}
+.btn,.pill,.expand-all-btn,.ip-detail-toggle,.widget-panel-close,#hamburgerBtn,#themeBtn{position:relative;overflow:hidden;min-height:38px;cursor:pointer;border-radius:var(--radius-sm);transition:transform .18s var(--ease),box-shadow .2s,filter .2s,background .2s,border-color .2s}
+.btn-xs,.pill{min-height:30px}.pill{border-radius:99px}
+.btn:not(:disabled):hover,.pill:hover,.expand-all-btn:hover,.ip-detail-toggle:hover,.widget-panel-close:hover,#themeBtn:hover,#hamburgerBtn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 8px 18px -10px var(--accent-blue)}
+.btn:not(:disabled):active,.pill:active,.expand-all-btn:active,#themeBtn:active{transform:translateY(0) scale(.95);box-shadow:none}
+.btn:disabled{cursor:not-allowed;opacity:.45}
+.btn-outline:hover,.expand-all-btn:hover{border-color:var(--accent-blue);color:var(--text-primary)}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.3;pointer-events:none;transform:scale(0);animation:ripple .55s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+textarea,input[type=text],input[type=number],select,#proxyBase{background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);transition:border-color .2s,box-shadow .2s}
+#proxyBase{width:100%;padding:10px}
+textarea:hover,input:hover{border-color:var(--border-hover)}
+textarea:focus,input:focus{outline:0;border-color:var(--accent-blue);box-shadow:var(--ring)}
+:focus-visible{outline:2px solid var(--accent-blue);outline-offset:2px}
+.ioc-count{font-size:.75rem;color:var(--text-muted);text-align:right;margin-top:2px;min-height:1.2em}
+.ip-result-block,.domain-result,.history-item,#recentActivity>div,#historyList>div,.hash-table-wrap tbody tr:not(.details){transition:background .2s,box-shadow .2s}
+.ip-result-block:hover,.domain-result:hover,#recentActivity>div:hover,#historyList>div:hover,.hash-table-wrap tbody tr:not(.details):not(.empty-row):hover{background:var(--bg-card-hover);box-shadow:inset 3px 0 0 var(--accent-blue)}
+.ip-addr{cursor:copy}.ip-addr:hover{text-decoration:underline dotted}
+.hash-cell .arrow{display:inline-block;cursor:pointer;padding:4px 8px;transition:transform .2s}.hash-cell .arrow:hover{transform:scale(1.35)}
+.verdict-badge,.badge{transition:transform .2s var(--ease)}.verdict-badge:hover,.badge:hover{transform:scale(1.08)}
+#themeBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;padding:8px 16px;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-hover)}
+#toast{position:fixed;left:50%;bottom:72px;z-index:1000;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--text-primary);color:var(--bg-primary);padding:10px 16px;border-radius:var(--radius-sm);transition:.25s var(--ease)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){#tab-dashboard>div[style*="grid-template-columns"],.settings-grid,.ip-sidecars{grid-template-columns:minmax(0,1fr)!important}.main{padding-bottom:80px}}
+@media(max-width:560px){.summary-grid{grid-template-columns:1fr 1fr}.input-group{flex-wrap:wrap}.input-group .btn{flex:1 1 140px}.card-header{flex-wrap:wrap;gap:8px}.hash-cell{word-break:break-all}.btn,.pill{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -842,7 +890,7 @@
                     <span class="icon-corner">📥</span>
                     <div class="label">Total IOC Scanned</div>
                     <div class="value" id="statTotal">0</div>
-                    <div class="sub">All time</div>
+                    <div class="sub">This session</div>
                     <div class="bar"><div class="fill" style="width:0%;"></div></div>
                 </div>
                 <div class="summary-card accent-red">
@@ -872,21 +920,21 @@
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;">
                 <div class="card" style="margin-bottom:0;">
                     <div class="card-header">
-                        <h2>🚀 Quick Scan</h2>
+                        <h2>Quick Scan</h2>
                     </div>
                     <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:10px;">
                         Paste IPs, hashes, domains, or URLs — we'll auto-detect and scan <strong>all</strong> types.
                     </p>
                     <textarea id="quickInput" rows="2" placeholder="Paste IPs, hashes, domains, or URLs…" style="min-height:60px;"></textarea>
                     <div class="input-group" style="margin-top:8px;">
-                        <button class="btn btn-primary" id="quickScanBtn">🔍 Auto-Scan All</button>
+                        <button class="btn btn-primary" id="quickScanBtn">Auto-Scan All</button>
                         <button class="btn btn-outline" id="quickClearBtn">Clear</button>
                         <span id="quickProgress" class="scan-progress hidden"><span class="dot busy"></span> Scanning…</span>
                     </div>
                 </div>
                 <div class="card" style="margin-bottom:0;">
                     <div class="card-header">
-                        <h2>📋 Recent Activity</h2>
+                        <h2>Recent Activity</h2>
                     </div>
                     <div id="recentActivity" style="color:var(--text-muted);font-size:0.8rem;padding:8px 0;">
                         <div style="padding:4px 0;">No activity yet — start scanning!</div>
@@ -897,7 +945,7 @@
             <!-- Worker Status -->
             <div class="card" style="margin-bottom:0;">
                 <div class="card-header">
-                    <h2>🔌 Worker Status</h2>
+                    <h2>Worker Status</h2>
                 </div>
                 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                     <span id="workerStatusBadge" style="display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:20px;background:var(--bg-input);border:1px solid var(--border-subtle);font-size:0.8rem;">
@@ -913,7 +961,7 @@
         <div id="tab-ip" class="tab-content" style="display:none;">
             <div class="card">
                 <div class="card-header">
-                    <h2>🌐 AbuseIPDB — Bulk IP Scanner <span class="badge">IPv4</span></h2>
+                    <h2>AbuseIPDB — Bulk IP Scanner <span class="badge">IPv4</span></h2>
                     <div class="actions">
                         <div class="filter-group">
                             <button class="pill active" data-filter="all" onclick="filterIP('all')">All</button>
@@ -925,9 +973,9 @@
                 <textarea id="ipTextArea" rows="4" placeholder="Enter IPv4 addresses, one per line&#10;e.g. 8.8.8.8&#10;1.1.1.1"></textarea>
                 <div class="text-muted" style="margin-top:4px;">Private IPs are detected and skipped automatically.</div>
                 <div class="input-group">
-                    <button class="btn btn-primary" id="scanIPsBtn">🔍 Scan IPs</button>
+                    <button class="btn btn-primary" id="scanIPsBtn">Scan IPs</button>
                     <button class="btn btn-outline" id="clearIPsBtn">Clear</button>
-                    <button class="btn btn-success" id="downloadCSVBtn" disabled>⬇ CSV</button>
+                    <button class="btn btn-success" id="downloadCSVBtn" disabled>CSV</button>
                     <div class="spacer"></div>
                     <span style="font-size:0.7rem;color:var(--text-muted);" id="ipScanStatus">Ready</span>
                 </div>
@@ -955,7 +1003,7 @@
         <div id="tab-hash" class="tab-content" style="display:none;">
             <div class="card">
                 <div class="card-header">
-                    <h2>🔐 VT + MalwareBazaar + OTX — Bulk Hash Scanner <span class="badge">MD5 · SHA1 · SHA256</span></h2>
+                    <h2>VT + MalwareBazaar + OTX — Bulk Hash Scanner <span class="badge">MD5 · SHA1 · SHA256</span></h2>
                     <div class="actions">
                         <button class="expand-all-btn" id="toggleHashesBtn">▸ Expand all</button>
                     </div>
@@ -963,7 +1011,7 @@
                 <textarea id="hashInput" rows="3" placeholder="Paste text containing hashes — MD5 (32), SHA1 (40), SHA256 (64)&#10;They'll be auto-extracted and deduplicated."></textarea>
                 <div class="text-muted" style="margin-top:4px;">Paste any text; only hash strings are captured.</div>
                 <div class="input-group">
-                    <button class="btn btn-primary" id="scanHashesBtn">🔍 Scan Hashes</button>
+                    <button class="btn btn-primary" id="scanHashesBtn">Scan Hashes</button>
                     <button class="btn btn-outline" id="clearHashesBtn">Clear</button>
                     <label class="flex-center text-muted" style="font-size:0.7rem;margin-left:4px;">
                         Delay
@@ -989,12 +1037,12 @@
         <div id="tab-domain" class="tab-content" style="display:none;">
             <div class="card">
                 <div class="card-header">
-                    <h2>🔗 VirusTotal — Domain &amp; URL Scanner <span class="badge">VT</span></h2>
+                    <h2>VirusTotal — Domain &amp; URL Scanner <span class="badge">VT</span></h2>
                 </div>
                 <textarea id="domainInput" rows="3" placeholder="Enter domains or URLs, one per line&#10;example.com&#10;https://example.com/path"></textarea>
                 <div class="text-muted" style="margin-top:4px;">URLs are checked via VT; if malicious, domain is skipped. Otherwise domain is checked.</div>
                 <div class="input-group">
-                    <button class="btn btn-primary" id="scanDomainsBtn">🔍 Scan Domains / URLs</button>
+                    <button class="btn btn-primary" id="scanDomainsBtn">Scan Domains / URLs</button>
                     <button class="btn btn-outline" id="clearDomainBtn">Clear</button>
                     <span style="font-size:0.7rem;color:var(--text-muted);margin-left:auto;" id="domainScanStatus">Ready</span>
                 </div>
@@ -1007,12 +1055,12 @@
         <div id="tab-email" class="tab-content" style="display:none;">
             <div class="card">
                 <div class="card-header">
-                    <h2>📧 Email Header Analyzer <span class="badge">SPF · DKIM · DMARC</span></h2>
+                    <h2>Email Header Analyzer <span class="badge">SPF · DKIM · DMARC</span></h2>
                 </div>
                 <textarea id="emailHeaderInput" rows="8" placeholder="Paste raw email headers here (Gmail: Show Original · Outlook: View Message Source)…"></textarea>
                 <div class="text-muted" style="margin-top:4px;">Parses From/Reply-To/Return-Path mismatches, SPF/DKIM/DMARC results, and the full Received hop chain.</div>
                 <div class="input-group">
-                    <button class="btn btn-primary" id="analyzeHeadersBtn">🔍 Analyze Headers</button>
+                    <button class="btn btn-primary" id="analyzeHeadersBtn">Analyze Headers</button>
                     <button class="btn btn-outline" id="clearHeadersBtn">Clear</button>
                     <span style="font-size:0.7rem;color:var(--text-muted);margin-left:auto;" id="emailScanStatus">Ready</span>
                 </div>
@@ -1025,7 +1073,7 @@
             <div class="settings-grid">
                 <div class="card" style="margin-bottom:0;">
                     <div class="card-header">
-                        <h2>⚙️ Worker Configuration</h2>
+                        <h2>Worker Configuration</h2>
                     </div>
                     <div class="settings-group">
                         <label>Worker Base URL</label>
@@ -1033,7 +1081,7 @@
                         <div class="hint">Must end with <code>/</code>. The worker injects <code>x-apikey</code> and <code>Key</code> headers.</div>
                     </div>
                     <div class="settings-group" style="margin-top:12px;">
-                        <button class="btn btn-outline" id="settingsTestWorker">🔌 Test Worker</button>
+                        <button class="btn btn-outline" id="settingsTestWorker">Test Worker</button>
                         <span style="font-size:0.7rem;color:var(--text-muted);margin-left:8px;" id="settingsTestResult"></span>
                     </div>
                     <hr class="settings-divider" />
@@ -1045,7 +1093,7 @@
                 </div>
                 <div class="card" style="margin-bottom:0;">
                     <div class="card-header">
-                        <h2>📊 Statistics</h2>
+                        <h2>Statistics</h2>
                     </div>
                     <div style="font-size:0.85rem;color:var(--text-secondary);line-height:2;">
                         <div>Total IOC scans: <strong id="settingsTotal">0</strong></div>
@@ -1063,7 +1111,7 @@
         <div id="tab-history" class="tab-content" style="display:none;">
             <div class="card">
                 <div class="card-header">
-                    <h2>📜 Scan History</h2>
+                    <h2>Scan History</h2>
                     <button class="btn btn-outline btn-sm" id="clearHistoryBtn">Clear All</button>
                 </div>
                 <div id="historyList" style="color:var(--text-muted);font-size:0.85rem;padding:4px 0;">
@@ -2186,7 +2234,7 @@
                     <div class="mt-3">
                         <div class="flex" style="align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
                             <div class="section-label" style="margin-bottom:0;">Received Chain (${hops.length} hop${hops.length!==1?'s':''}, newest first)</div>
-                            ${ips.length ? `<button class="btn btn-outline btn-xs" id="scanHopIPsBtn">🔍 Scan ${ips.length} extracted IP${ips.length>1?'s':''}</button>` : ''}
+                            ${ips.length ? `<button class="btn btn-outline btn-xs" id="scanHopIPsBtn">Scan ${ips.length} extracted IP${ips.length>1?'s':''}</button>` : ''}
                         </div>
                         <div id="hopList" class="mt-2">
                             ${hops.length ? hops.map(h => `
@@ -2300,5 +2348,92 @@
         })();
     </script>
 
+<div id="toast" role="status" aria-live="polite"></div>
+<button type="button" id="themeBtn"></button>
+<script id="ui-script">
+(() => {
+  'use strict';
+  const $$ = (q, r = document) => r.querySelectorAll(q);
+  const root = document.documentElement, themeBtn = document.getElementById('themeBtn');
+  const setTheme = t => { root.dataset.theme = t; themeBtn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; };
+  let saved; try { saved = localStorage.getItem('atlas-theme'); } catch {}
+  setTheme(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  themeBtn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(next); try { localStorage.setItem('atlas-theme', next); } catch {}
+  });
+
+  let timer;
+  const toast = msg => {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(() => el.classList.remove('show'), 1800);
+  };
+
+  // Ripple and click-to-copy (capture phase, so app handlers cannot block it)
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.btn,.pill,.expand-all-btn,.sidebar nav a,#themeBtn');
+    if (!b || b.disabled) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+    const s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    b.append(s); setTimeout(() => s.remove(), 600);
+  }, true);
+  document.addEventListener('click', async e => {
+    const ip = e.target.closest('.ip-addr');
+    if (!ip) return;
+    try { await navigator.clipboard.writeText(ip.textContent.trim()); toast('IP address copied'); }
+    catch { toast('Copy blocked by the browser. Select the text instead.'); }
+  });
+
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest?.('.card,.summary-card');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    c.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+
+  // Keyboard access for clickable non-buttons, including ones rendered later
+  const CLICKABLE = '.sidebar nav a:not([href]),.summary-card,.hash-cell .arrow,.ip-addr';
+  const enhance = () => $$(CLICKABLE).forEach(el => {
+    if (el.tabIndex !== 0) { el.tabIndex = 0; el.setAttribute('role', 'button'); }
+  });
+  enhance();
+  new MutationObserver(enhance).observe(document.body, { childList: true, subtree: true });
+  $$('.summary-card').forEach(c => c.addEventListener('click', () => window.switchTab('history')));
+
+  $$('.summary-card .value').forEach(v => new MutationObserver(() => {
+    v.classList.remove('bump'); void v.offsetWidth; v.classList.add('bump');
+  }).observe(v, { childList: true, characterData: true, subtree: true }));
+
+  // Ctrl/Cmd+Enter runs the scan for the focused box; live line counter
+  const boxes = { quickInput: 'quickScanBtn', ipTextArea: 'scanIPsBtn', hashInput: 'scanHashesBtn', domainInput: 'scanDomainsBtn', emailHeaderInput: 'analyzeHeadersBtn' };
+  const counters = [];
+  for (const [id, btnId] of Object.entries(boxes)) {
+    const box = document.getElementById(id), btn = document.getElementById(btnId);
+    if (!box || !btn) continue;
+    box.setAttribute('aria-label', box.placeholder.split('\n')[0]);
+    btn.title = 'Ctrl or ⌘ + Enter';
+    const out = document.createElement('div');
+    out.className = 'ioc-count'; box.after(out);
+    const update = () => {
+      const n = box.value.split('\n').filter(l => l.trim()).length;
+      out.textContent = n ? `${n} line${n > 1 ? 's' : ''} · Ctrl/⌘ + Enter to run` : '';
+    };
+    counters.push(update);
+    box.addEventListener('input', update);
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !btn.disabled) { e.preventDefault(); btn.click(); }
+    });
+  }
+  document.addEventListener('click', () => setTimeout(() => counters.forEach(f => f()), 0));
+
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches(CLICKABLE)) { e.preventDefault(); e.target.click(); }
+  });
+})();
+</script>
 </body>
 </html>
